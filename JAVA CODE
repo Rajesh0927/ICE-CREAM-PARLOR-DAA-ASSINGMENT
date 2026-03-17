@@ -1,0 +1,58 @@
+import java.io.*;
+import java.util.*;
+import java.util.stream.*;
+import static java.util.stream.Collectors.joining;
+import static java.util.stream.Collectors.toList;
+
+class Result {
+
+    public static List<Integer> icecreamParlor(int m, List<Integer> arr) {
+        Map<Integer, Integer> map = new HashMap<Integer, Integer>();
+
+        for (int i = 0; i < arr.size(); i++) {
+            int cost = arr.get(i);
+            int complement = m - cost;
+
+            if (map.containsKey(complement)) {
+                List<Integer> result = new ArrayList<Integer>();
+                result.add(map.get(complement) + 1);
+                result.add(i + 1);
+                return result;
+            }
+
+            map.put(cost, i);
+        }
+
+        return new ArrayList<Integer>();
+    }
+}
+
+public class Solution {
+    public static void main(String[] args) throws IOException {
+        BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(System.in));
+        BufferedWriter bufferedWriter = new BufferedWriter(new OutputStreamWriter(System.out));
+
+        int t = Integer.parseInt(bufferedReader.readLine().trim());
+
+        for (int tItr = 0; tItr < t; tItr++) {
+            int m = Integer.parseInt(bufferedReader.readLine().trim());
+            int n = Integer.parseInt(bufferedReader.readLine().trim());
+
+            List<Integer> arr = Stream.of(bufferedReader.readLine().trim().split(" "))
+                    .map(Integer::parseInt)
+                    .collect(toList());
+
+            List<Integer> result = Result.icecreamParlor(m, arr);
+
+            bufferedWriter.write(
+                    result.stream()
+                            .map(Object::toString)
+                            .collect(joining(" "))
+            );
+            bufferedWriter.newLine();
+        }
+
+        bufferedReader.close();
+        bufferedWriter.close();
+    }
+}
